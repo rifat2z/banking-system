@@ -1,0 +1,59 @@
+[
+  {
+    "_id": { "$oid": "652a1b5c8f1d2e3f4a5b6c7d" },
+    "fullName": "John Doe",
+    "email": "john@example.com",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMye7Z7p.8.6F/..nFqJbL5J5G5L8V5K5Xa",
+    "phone": "+1234567890",
+    "dateOfBirth": { "$date": "1990-01-01T00:00:00.000Z" },
+    "address": {
+      "street": "123 Main St",
+      "city": "New York",
+      "state": "NY",
+      "zipCode": "10001",
+      "country": "USA"
+    },
+    "role": "user",
+    "isVerified": true,
+    "createdAt": { "$date": "2023-10-01T10:00:00.000Z" },
+    "lastLogin": { "$date": "2023-10-15T14:30:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "652a1b5c8f1d2e3f4a5b6c7e" },
+    "fullName": "Jane Smith",
+    "email": "jane@example.com",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMye7Z7p.8.6F/..nFqJbL5J5G5L8V5K5Xa",
+    "phone": "+1987654321",
+    "dateOfBirth": { "$date": "1992-05-15T00:00:00.000Z" },
+    "address": {
+      "street": "456 Oak Ave",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zipCode": "90001",
+      "country": "USA"
+    },
+    "role": "user",
+    "isVerified": true,
+    "createdAt": { "$date": "2023-10-02T11:00:00.000Z" },
+    "lastLogin": { "$date": "2023-10-16T09:15:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "652a1b5c8f1d2e3f4a5b6c7f" },
+    "fullName": "Admin User",
+    "email": "admin@bank.com",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMye7Z7p.8.6F/..nFqJbL5J5G5L8V5K5Xa",
+    "phone": "+1122334455",
+    "dateOfBirth": { "$date": "1985-03-20T00:00:00.000Z" },
+    "address": {
+      "street": "789 Admin Blvd",
+      "city": "Chicago",
+      "state": "IL",
+      "zipCode": "60601",
+      "country": "USA"
+    },
+    "role": "admin",
+    "isVerified": true,
+    "createdAt": { "$date": "2023-01-01T00:00:00.000Z" },
+    "lastLogin": { "$date": "2023-10-17T16:45:00.000Z" }
+  }
+]

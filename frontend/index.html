@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusBank | Modern Digital Banking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>NexusBank</span>
+                </div>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#accounts">Accounts</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+                
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" id="loginBtn">Log In</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+                
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span id="userGreeting">Welcome, User</span>
+                    <button class="btn btn-outline" id="logoutBtn">Log Out</button>
+                </div>
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Modern Banking for the Digital Age</h1>
+                    <p>Experience seamless banking with cutting-edge technology. Manage your finances, make instant transfers, and track your spending—all from one secure platform.</p>
+                    <button class="btn btn-primary" id="heroSignupBtn">Get Started Free</button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Banking App Interface">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose NexusBank?</h2>
+                <p>Our platform offers a comprehensive suite of banking tools designed to simplify your financial life.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Bank-Level Security</h3>
+                    <p>Your data is protected with 256-bit encryption and multi-factor authentication to ensure complete safety.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Transfers</h3>
+                    <p>Send money anywhere in the world instantly with minimal fees and real-time tracking.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Smart Budgeting</h3>
+                    <p>AI-powered insights help you track spending, set budgets, and achieve your financial goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <h2>Welcome, <span id="userName">User</span></h2>
+                    <p>Last login: <span id="loginTime">Just now</span></p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn-primary" id="newAccountBtn">
+                        <i class="fas fa-plus"></i> New Account
+                    </button>
+                    <button class="btn btn-outline" id="dashboardLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Log Out
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Accounts Summary -->
+            <div class="cards-container">
+                <div class="card" id="accountsSummary">
+                    <div class="card-header">
+                        <h3>Your Accounts</h3>
+                        <span class="total-balance" id="totalBalance">$0.00</span>
+                    </div>
+                    <div class="accounts-list" id="accountsList">
+                        <!-- Accounts will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="#" style="color: var(--primary); font-size: 14px; text-decoration: none;">View All</a>
+                    </div>
+                    <div class="transaction-list" id="transactionList">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn" id="depositBtn">
+                    <i class="fas fa-download"></i>
+                    <span>Deposit</span>
+                </button>
+                <button class="action-btn" id="withdrawBtn">
+                    <i class="fas fa-upload"></i>
+                    <span>Withdraw</span>
+                </button>
+                <button class="action-btn" id="transferBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Transfer</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Invest</span>
+                </button>
+            </div>
+            
+            <!-- Transaction Forms -->
+            <div class="transaction-forms">
+                <!-- Deposit Form -->
+                <div class="transaction-form" id="depositForm" style="display: none;">
+                    <div class="form-container">
+                        <h3>Make a Deposit</h3>
+                        <form id="depositFormElement">
+                            <div class="form-group">
+                                <label for="depositAccount">Select Account</label>
+                                <select id="depositAccount" class="form-control" required>
+                                    <!-- Accounts will be populated -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="depositAmount">Amount ($)</label>
+                                <input type="number" id="depositAmount" class="form-control" min="1" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="depositDescription">Description</label>
+                                <input type="text" id="depositDescription" class="form-control" placeholder="Optional">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Deposit</button>
+                                <button type="button" class="btn btn-outline" id="cancelDeposit">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Withdrawal Form -->
+                <div class="transaction-form" id="withdrawForm" style="display: none;">
+                    <div class="form-container">
+                        <h3>Make a Withdrawal</h3>
+                        <form id="withdrawFormElement">
+                            <div class="form-group">
+                                <label for="withdrawAccount">Select Account</label>
+                                <select id="withdrawAccount" class="form-control" required>
+                                    <!-- Accounts will be populated -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="withdrawAmount">Amount ($)</label>
+                                <input type="number" id="withdrawAmount" class="form-control" min="1" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="withdrawDescription">Description</label>
+                                <input type="text" id="withdrawDescription" class="form-control" placeholder="Optional">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Withdraw</button>
+                                <button type="button" class="btn btn-outline" id="cancelWithdraw">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Transfer Form -->
+                <div class="transaction-form" id="transferFormSection" style="display: none;">
+                    <div class="form-container">
+                        <h3>Transfer Money</h3>
+                        <form id="transferFormElement">
+                            <div class="form-group">
+                                <label for="fromAccount">From Account</label>
+                                <select id="fromAccount" class="form-control" required>
+                                    <!-- Accounts will be populated -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="toAccount">To Account Number</label>
+                                <input type="text" id="toAccount" class="form-control" placeholder="Enter account number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="transferAmount">Amount ($)</label>
+                                <input type="number" id="transferAmount" class="form-control" min="1" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="transferDescription">Description</label>
+                                <input type="text" id="transferDescription" class="form-control" placeholder="Optional">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Transfer</button>
+                                <button type="button" class="btn btn-outline" id="cancelTransfer">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLoginModal">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Log In</button>
+            </form>
+            <div class="form-footer">
+                <p>Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSignupModal">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" class="form-control" placeholder="Enter your phone number" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+            </form>
+            <div class="form-footer">
+                <p>Already have an account? <a href="#" id="switchToLogin">Log in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NexusBank</h3>
+                    <p>Providing modern banking solutions for individuals and businesses since 2010.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Personal Banking</a></li>
+                        <li><a href="#">Business Banking</a></li>
+                        <li><a href="#">Loans</a></li>
+                        <li><a href="#">Investments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 1-800-NEXUS-BANK</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> support@nexusbank.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Finance Street, NY</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 NexusBank. All rights reserved. Banking services are provided by NexusBank, Member FDIC.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
